@@ -1,6 +1,14 @@
-def main():
-    print("Hello from backend!")
+from fastapi import FastAPI
+from config.settings import get_settings
+
+settings = get_settings()
+
+app = FastAPI(
+    title= settings.project_name,
+    version= settings.version
+)
 
 
-if __name__ == "__main__":
-    main()
+@app.get("/")
+def read_root():
+    return {"Hello": "World"}
